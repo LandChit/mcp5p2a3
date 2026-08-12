@@ -1,0 +1,98 @@
+<DOCTYPE html>
+<html>
+<head>
+	<title>
+		Search Values
+	</title>
+</head>
+<body id="bod">
+	<h2>Search Values</h2>
+	<form name="frm">
+		Enter Array Size: <input type="number" name="arraySize"> <input type="button" onclick="getValues()" value="Start"> <br> <br>
+
+		Search Value: <input type="text" name="searchVal"> <input type="button" onclick="search()" value="Search">
+	</form>
+	<hr>
+	<center>
+    <h3 id="tit"></h3>
+    <table border="1px" id="tab" cellpadding="10px"></table>
+  </center>
+
+<script>
+    let values = [];
+
+    function getValues(){
+    	let arraySize = parseInt(frm.arraySize.value);
+    	for (let i = 0; i < arraySize; i++){
+            let itemVal = prompt("Enter value for index " + i);
+            values[i] = itemVal;
+        }
+        createTable();
+    }
+
+    function createTable(highlight){
+    	clearInputs();
+        document.getElementById("tit").innerHTML = "Array";
+
+        let table = document.getElementById("tab");
+
+
+        let tempTable = "<thead>";
+        tempTable += "<tr><th>Index</th><th>Value</th></tr>";
+        tempTable += "</thead>";
+        tempTable += "<tbody>";
+
+        for (let i = 0; i < values.length; i++){
+
+            if (i == highlight){
+            	 tempTable += "<tr style='background-color:green; color:white;'>";
+            } else {
+            	tempTable += "<tr>";
+            }
+            
+            tempTable += "<td>" + i + "</td>";
+            tempTable += "<td>" + values[i] + "</td>";
+            tempTable += "</tr>";
+        }
+
+        tempTable += "</tbody>";
+        table.innerHTML = tempTable;
+    }
+
+    function search(){
+    	let value = frm.searchVal.value;
+    	let searchStatus = searchLinear(value);
+
+    	if (searchStatus.isFound == true){
+    		alert("The value \"" + value + "\" is found at index: " + searchStatus.location + "\nYou may also see it highlighed in the table");
+    		createTable(searchStatus.location);
+
+    	} else {
+    		alert("The value \"" + value + "\" is not found in the array");
+    	}
+    }
+
+    function searchLinear(text){
+    	let isFound = {
+    		isFound: false,
+    		location: -1,
+    	}
+
+    	for (let i = 0; i < values.length; i++){
+    		if (text.toLowerCase() == values[i].toLowerCase()){
+    			isFound.isFound = true;
+    			isFound.location = i;
+    			return isFound;
+    		}
+    	}
+
+    	return isFound;
+    }
+
+    function clearInputs(){
+    	frm.searchVal.value = "";
+    	frm.arraySize.value = "";
+    }
+</script>
+</body>
+</html>
